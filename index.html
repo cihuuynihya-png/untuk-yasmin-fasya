@@ -585,8 +585,52 @@
   /* lilin statis di HTML supaya apinya tetap berkedip tanpa JavaScript */
   var candles = Array.prototype.slice.call(document.querySelectorAll("#candles .candle"));
   var lit = true, blowBtn = document.getElementById("blowBtn"), cakeMsg = document.getElementById("cakeMsg");
+  function noiseBurst(dur, freqFrom, freqTo, gainPeak, delay){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay || 0);
+      var len = Math.max(1, Math.floor(audioCtx.sampleRate * dur));
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      for(var i = 0; i < len; i++) data[i] = Math.random()*2 - 1;
+      var src = audioCtx.createBufferSource(); src.buffer = buf;
+      var f = audioCtx.createBiquadFilter(); f.type = "bandpass"; f.Q.value = .8;
+      f.frequency.setValueAtTime(freqFrom, t);
+      f.frequency.exponentialRampToValueAtTime(freqTo, t + dur);
+      var g = audioCtx.createGain();
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(gainPeak, t + dur*.3);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+      src.start(t); src.stop(t + dur + .05);
+    }catch(e){}
+  }
+  function candleSound(lighting){
+    if(lighting){
+      /* gesekan korek api + api menyala + chime hangat */
+      noiseBurst(.18, 3800, 1400, .16, 0);
+      noiseBurst(.5, 700, 1800, .07, .12);
+      try{
+        var t = audioCtx.currentTime + .18;
+        [1046.5, 1318.5, 1568].forEach(function(fr, i){
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain(), tt = t + i*.09;
+          o.type = "sine"; o.frequency.value = fr;
+          g.gain.setValueAtTime(.0001, tt);
+          g.gain.exponentialRampToValueAtTime(.1, tt + .02);
+          g.gain.exponentialRampToValueAtTime(.0001, tt + .6);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(tt); o.stop(tt + .65);
+        });
+      }catch(e){}
+    } else {
+      /* tiupan angin memadamkan lilin */
+      noiseBurst(.7, 900, 300, .14, 0);
+    }
+  }
   blowBtn.addEventListener("click", function(){
     if(lit){
+      candleSound(false);
       lit = false; blowBtn.disabled = true;
       candles.forEach(function(cd, idx){
         setTimeout(function(){ cd.classList.add("out"); }, idx*260);
@@ -599,7 +643,10 @@
       }, candles.length*260 + 350);
     } else {
       lit = true;
-      candles.forEach(function(cd){ cd.classList.remove("out"); });
+      candleSound(true);
+      candles.forEach(function(cd, idx){
+        setTimeout(function(){ cd.classList.remove("out"); }, 180 + idx*160);
+      });
       cakeMsg.textContent = "Lilinnya menyala lagi. Mau buat permohonan satu lagi?";
       blowBtn.textContent = "Tiup Lilinnya";
     }
