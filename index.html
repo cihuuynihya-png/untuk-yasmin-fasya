@@ -235,6 +235,7 @@
   @keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
   @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes floatyBack{0%,100%{transform:rotateY(180deg) translateY(0)}50%{transform:rotateY(180deg) translateY(-6px)}}
   @keyframes shineSweep{0%{left:-80%}100%{left:130%}}
   #intro h1, h2{
     background:linear-gradient(90deg,#a83a63,#e56b98,#f7a8c4,#c9a24b,#e56b98,#a83a63);
@@ -249,7 +250,7 @@
       radial-gradient(circle, rgba(255,255,255,.85) 1.8px, transparent 1.9px) 0 0/20px 20px,
       linear-gradient(160deg,#ffe7f0,#ffc7dc) padding-box,
       linear-gradient(135deg,#f7a8c4,#e56b98,#c9a24b,#f7a8c4) border-box;
-    animation:floaty 4.5s ease-in-out infinite;
+    animation:floatyBack 4.5s ease-in-out infinite;
   }
   .wish:nth-child(2) .wish-back{animation-delay:.7s}
   .wish:nth-child(3) .wish-back{animation-delay:1.4s}
