@@ -541,9 +541,39 @@
   }
 
   /* ---------- wish cards ---------- */
+  function popSound(opening){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime;
+      /* pop lembut */
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(opening ? 520 : 420, t);
+      o.frequency.exponentialRampToValueAtTime(opening ? 980 : 300, t + .12);
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.22, t + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, t + .18);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + .2);
+      if(opening){
+        /* sparkle chime: tiga nada naik */
+        [1318.5, 1568, 2093].forEach(function(f, i){
+          var oo = audioCtx.createOscillator(), gg = audioCtx.createGain(), tt = t + .05 + i*.07;
+          oo.type = "sine"; oo.frequency.value = f;
+          gg.gain.setValueAtTime(.0001, tt);
+          gg.gain.exponentialRampToValueAtTime(.12, tt + .015);
+          gg.gain.exponentialRampToValueAtTime(.0001, tt + .45);
+          oo.connect(gg); gg.connect(audioCtx.destination);
+          oo.start(tt); oo.stop(tt + .5);
+        });
+      }
+    }catch(e){ /* tanpa audio pun kartu tetap berbalik */ }
+  }
   document.querySelectorAll(".wish").forEach(function(w){
     w.addEventListener("click", function(){
       var now = w.classList.toggle("flipped");
+      popSound(now);
       if(now){
         var r = w.getBoundingClientRect();
         burst(r.left + r.width/2, r.top + r.height/2, 36);
