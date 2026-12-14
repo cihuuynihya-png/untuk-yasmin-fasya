@@ -155,7 +155,15 @@
   .wish-front svg{width:36px;height:36px;fill:#fff}
   .wish-front strong{font-family:"Playfair Display",serif;font-size:1.2rem}
   .wish-front span{font-size:.82rem;opacity:.85}
-  .wish-back{background:linear-gradient(160deg,#fff0f5,#ffe0ec);color:var(--ink);transform:rotateY(180deg);box-shadow:var(--shadow);border:1.5px dashed var(--rose)}
+    .wish-back{
+    background:
+      radial-gradient(circle at 12% 18%, rgba(201,79,124,.16) 0 26px, transparent 27px),
+      radial-gradient(circle at 88% 82%, rgba(201,79,124,.14) 0 34px, transparent 35px),
+      radial-gradient(circle, rgba(201,79,124,.13) 1.6px, transparent 1.7px) 0 0/22px 22px,
+      linear-gradient(160deg,#ffe7f0,#ffd0e2);
+    color:var(--ink);transform:rotateY(180deg);box-shadow:var(--shadow);border:1.5px dashed var(--rose);overflow:hidden}
+  .wish-back::before{content:"\2665";position:absolute;top:.55rem;left:.9rem;color:var(--rose);opacity:.55;font-size:1.05rem}
+  .wish-back::after{content:"\2665";position:absolute;bottom:.55rem;right:.9rem;color:var(--rose);opacity:.4;font-size:.85rem}
   .wish-back p{margin:0;line-height:1.7;font-size:.95rem}
 
   /* ---------- cake ---------- */
@@ -221,6 +229,46 @@
     .hearts-bg svg,.seal,.flame{animation:none}
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  /* ---------- bling bling cute polish ---------- */
+  @keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes shineSweep{0%{left:-80%}100%{left:130%}}
+  #intro h1, h2{
+    background:linear-gradient(90deg,#a83a63,#e56b98,#f7a8c4,#c9a24b,#e56b98,#a83a63);
+    background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 5s ease-in-out infinite;
+  }
+  .wish-back{
+    border:2px solid transparent;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(201,79,124,.18) 0 26px, transparent 27px),
+      radial-gradient(circle at 88% 82%, rgba(201,79,124,.16) 0 34px, transparent 35px),
+      radial-gradient(circle, rgba(255,255,255,.85) 1.8px, transparent 1.9px) 0 0/20px 20px,
+      linear-gradient(160deg,#ffe7f0,#ffc7dc) padding-box,
+      linear-gradient(135deg,#f7a8c4,#e56b98,#c9a24b,#f7a8c4) border-box;
+    animation:floaty 4.5s ease-in-out infinite;
+  }
+  .wish:nth-child(2) .wish-back{animation-delay:.7s}
+  .wish:nth-child(3) .wish-back{animation-delay:1.4s}
+  .wish-back::before{content:"\2728";opacity:.9}
+  .wish-back::after{content:"\1F496";opacity:.85}
+  .wish-front{
+    background:linear-gradient(135deg,#e56b98,#c94f7c,#a83a63,#e56b98);
+    background-size:220% auto;animation:shimmer 6s ease-in-out infinite;
+  }
+  .letter, .card, section .panel{
+    box-shadow:0 24px 60px rgba(201,79,124,.22), inset 0 0 0 1px rgba(255,255,255,.7);
+  }
+  button{transition:transform .18s ease, box-shadow .18s ease}
+  button:active{transform:scale(.97)}
+  .hearts-bg svg{filter:drop-shadow(0 0 6px rgba(229,107,152,.55))}
+  body::before{
+    content:"\2728  \1F496  \2728  \1F338  \2728  \1F496  \2728";
+    position:fixed;top:.4rem;left:0;right:0;text-align:center;font-size:.95rem;letter-spacing:1.6rem;
+    pointer-events:none;z-index:5;animation:twinkle 2.6s ease-in-out infinite;
   }
 </style>
 <noscript><style>
