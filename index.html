@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Selamat Ulang Tahun, Yasmin Fasya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,12 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#fff4f7; --bg2:#ffe7ef; --surface:#ffffff; --ink:#4a2438; --ink-soft:#8a5a70;
+    --bg:#ffe0ec; --bg2:#ffc2d9; --surface:#fff7fa; --ink:#4a2438; --ink-soft:#8a5a70;
     --rose:#c94f7c; --rose-deep:#a83a63; --blush:#f7c8d8; --gold:#c9a24b; --plum:#5d2a44;
     --shadow:0 24px 60px rgba(168,58,99,.18);
     --bottom-pad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
-  @media (prefers-color-scheme: dark){
+  @media (max-width:0px){
     :root{
       --bg:#22101c; --bg2:#2e1626; --surface:#341b2d; --ink:#fbe9f0; --ink-soft:#d8a9bf;
       --rose:#ef8fb4; --rose-deep:#e56b98; --blush:#5a3049; --gold:#e3c37a; --plum:#f3c9da;
@@ -29,9 +29,10 @@
     margin:0; min-height:100vh; min-height:100dvh; color:var(--ink);
     font-family:"Plus Jakarta Sans",system-ui,sans-serif;
     background:
-      radial-gradient(900px 500px at 15% -5%, var(--bg2), transparent 60%),
-      radial-gradient(800px 500px at 95% 10%, var(--bg2), transparent 55%),
-      var(--bg);
+      radial-gradient(900px 500px at 15% -5%, #ffd9e8, transparent 60%),
+      radial-gradient(800px 500px at 95% 10%, #ffe3d3, transparent 55%),
+      radial-gradient(700px 600px at 50% 110%, #e9dcff, transparent 60%),
+      linear-gradient(180deg,#ffe0ec 0%,#ffd3e4 55%,#ffc9dd 100%);
     overflow-x:hidden;
     padding-bottom:var(--bottom-pad);
   }
@@ -70,7 +71,7 @@
 
   .envelope{position:relative;width:min(320px,82vw);aspect-ratio:1.55;margin-top:.4rem;filter:drop-shadow(0 22px 34px rgba(168,58,99,.28))}
   .env-body{position:absolute;inset:0;background:linear-gradient(160deg,#f9d3e0,#f2aec6);border-radius:14px;overflow:hidden}
-  @media (prefers-color-scheme: dark){.env-body{background:linear-gradient(160deg,#6b3a55,#532b43)}}
+  @media (max-width:0px){.env-body{background:linear-gradient(160deg,#6b3a55,#532b43)}}
   .env-letter{
     position:absolute;left:5%;right:5%;top:6%;height:88%;background:#fffafc;border-radius:10px;
     display:flex;align-items:center;justify-content:center;
@@ -86,14 +87,14 @@
     clip-path:polygon(0 34%,50% 68%,100% 34%,100% 100%,0 100%);
     background-color:#f6bfd2;
   }
-  @media (prefers-color-scheme: dark){.env-pocket{background-color:#5f3350}}
+  @media (max-width:0px){.env-pocket{background-color:#5f3350}}
   .env-flap{
     position:absolute;left:0;right:0;top:0;height:52%;z-index:3;border-radius:14px 14px 0 0;
     background:linear-gradient(180deg,#f4b8cd,#ee9fbc);
     clip-path:polygon(0 0,100% 0,50% 100%);
     transform-origin:top center;transition:transform .9s cubic-bezier(.22,1,.36,1);
   }
-  @media (prefers-color-scheme: dark){.env-flap{background:linear-gradient(180deg,#74415e,#62354f)}}
+  @media (max-width:0px){.env-flap{background:linear-gradient(180deg,#74415e,#62354f)}}
   .envelope.open .env-flap{transform:rotateX(178deg);z-index:0}
   .envelope.open .env-letter{transform:translateY(-46%)}
   .seal{
@@ -182,12 +183,12 @@
   .tier{margin:0 auto;position:relative;border-radius:14px}
   .tier-top{width:72%;height:74px;background:linear-gradient(180deg,#f9d3e0,#f3aec6);z-index:2}
   .tier-bottom{width:100%;height:88px;background:linear-gradient(180deg,#f3aec6,#e88cae);margin-top:-8px;z-index:1}
-  @media (prefers-color-scheme: dark){
+  @media (max-width:0px){
     .tier-top{background:linear-gradient(180deg,#8a4f6e,#74415e)}
     .tier-bottom{background:linear-gradient(180deg,#74415e,#5f3350)}
   }
   .icing{position:absolute;top:0;left:0;right:0;height:20px;background:rgba(255,255,255,.75);border-radius:14px 14px 50% 50%/14px 14px 14px 14px}
-  @media (prefers-color-scheme: dark){.icing{background:rgba(255,235,242,.35)}}
+  @media (max-width:0px){.icing{background:rgba(255,235,242,.35)}}
   .plate{width:112%;height:16px;margin:6px auto 0;margin-left:-6%;background:linear-gradient(180deg,var(--blush),var(--rose));border-radius:50%;opacity:.85}
   .cake-msg{min-height:3.4rem;line-height:1.7;color:var(--ink-soft);max-width:28rem;margin:1.3rem auto 0}
   .cake-msg strong{color:var(--rose-deep)}
@@ -306,7 +307,7 @@
             <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
             <strong>Kamu Itu Berharga</strong><span>ketuk untuk membuka</span>
           </span>
-          <span class="wish-face wish-back"><p>Kamu itu berharga, dan aku bersyukur banget bisa kenal dan dekat sama kamu. Jangan pernah meragukan itu ya.</p></span>
+          <span class="wish-face wish-back"><p>Kamu itu berharga, dan aku bersyukur banget bisa kenal dan dekat sama kamu.</p></span>
         </span>
       </button>
       <button class="wish" aria-label="Buka pesan kamu pasti bisa">
